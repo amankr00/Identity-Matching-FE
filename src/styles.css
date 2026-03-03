@@ -1,0 +1,170 @@
+:root {
+  --bg-1: #f1efe8;
+  --bg-2: #f6f1dd;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --text-main: #1d1f20;
+  --text-muted: #5b5f61;
+  --accent: #0e7c86;
+  --accent-strong: #0a5d64;
+  --danger: #b42318;
+  --success: #157347;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at 10% 20%, #fff6cb, transparent 42%),
+    radial-gradient(circle at 90% 10%, #c8efdd, transparent 35%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2));
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  filter: blur(62px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.glow-left {
+  background: #ffd56a;
+  left: -8rem;
+  top: -6rem;
+}
+
+.glow-right {
+  background: #89d9db;
+  right: -8rem;
+  bottom: -8rem;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(46rem, 100%);
+  background: var(--card-bg);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 1.4rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.1);
+  animation: enter 380ms ease-out;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: var(--accent-strong);
+}
+
+h1 {
+  margin: 0.45rem 0 0.7rem;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0 0 1.35rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.upload-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.file-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.file-input input[type="file"] {
+  border: 1px dashed #819097;
+  border-radius: 0.9rem;
+  padding: 0.8rem;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+button {
+  border: none;
+  border-radius: 0.9rem;
+  padding: 0.82rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(125deg, var(--accent), var(--accent-strong));
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(14, 124, 134, 0.24);
+}
+
+.status {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.status.success {
+  color: var(--success);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+}
+
